@@ -1,0 +1,49 @@
+{
+    "location": "westeurope",
+    "tags": {
+        "project": "sigma-rule-testing",
+        "environment": "test"
+    },
+    "properties": {
+        "dataSources": {
+            "windowsEventLogs": [
+                {
+                    "name": "sysmonEvents",
+                    "streams": [
+                        "Microsoft-Event"
+                    ],
+                    "xPathQueries": [
+                        "Microsoft-Windows-Sysmon/Operational!*[System[(EventID=1 or EventID=11)]]"
+                    ]
+                },
+                {
+                    "name": "securityEvents",
+                    "streams": [
+                        "Microsoft-Event"
+                    ],
+                    "xPathQueries": [
+                        "Security!*[System[(EventID=4688)]]"
+                    ]
+                }
+            ]
+        },
+        "destinations": {
+            "logAnalytics": [
+                {
+                    "name": "logAnalyticsDestination",
+                    "workspaceResourceId": "/subscriptions/981ce355-64a5-4b19-9eb6-5f3c1942792c/resourceGroups/azure-runvm-blue-rg/providers/Microsoft.OperationalInsights/workspaces/azure-runvm-blue-law"
+                }
+            ]
+        },
+        "dataFlows": [
+            {
+                "streams": [
+                    "Microsoft-Event"
+                ],
+                "destinations": [
+                    "logAnalyticsDestination"
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,61 @@
+{
+    "location": "westeurope",
+    "tags": {
+        "project": "sigma-rule-testing",
+        "environment": "test"
+    },
+    "properties": {
+        "dataSources": {
+            "syslog": [
+                {
+                    "name": "syslogDataSource",
+                    "streams": [
+                        "Microsoft-Syslog"
+                    ],
+                    "facilityNames": [
+                        "auth",
+                        "authpriv",
+                        "daemon",
+                        "user",
+                        "local0",
+                        "local1",
+                        "local2",
+                        "local3",
+                        "local4",
+                        "local5",
+                        "local6",
+                        "local7"
+                    ],
+                    "logLevels": [
+                        "Debug",
+                        "Info",
+                        "Notice",
+                        "Warning",
+                        "Error",
+                        "Critical",
+                        "Alert",
+                        "Emergency"
+                    ]
+                }
+            ]
+        },
+        "destinations": {
+            "logAnalytics": [
+                {
+                    "name": "logAnalyticsDestination",
+                    "workspaceResourceId": "/subscriptions/981ce355-64a5-4b19-9eb6-5f3c1942792c/resourceGroups/azure-runvm-blue-rg/providers/Microsoft.OperationalInsights/workspaces/azure-runvm-blue-law"
+                }
+            ]
+        },
+        "dataFlows": [
+            {
+                "streams": [
+                    "Microsoft-Syslog"
+                ],
+                "destinations": [
+                    "logAnalyticsDestination"
+                ]
+            }
+        ]
+    }
+}
