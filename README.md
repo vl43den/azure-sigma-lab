@@ -1,5 +1,7 @@
 # Azure Run Command Test Environment
 
+[![Validate Bicep](../../actions/workflows/validate.yml/badge.svg)](../../actions/workflows/validate.yml)
+
 Test environment for validating Sigma rules that detect Azure Run Command abuse.
 
 ## Prerequisites
@@ -19,8 +21,6 @@ az login
 ### 2. Deploy Infrastructure
 
 ```powershell
-cd c:\Users\bob\Desktop\sigma\azure-runvm-blue
-
 # Deploy (you'll be prompted for admin password)
 az deployment sub create `
     --location westeurope `
@@ -117,3 +117,36 @@ az group delete --name azure-runvm-blue-rg --yes --no-wait
 - ✅ No public IPs assigned
 - ✅ VMs accessed only via Azure Run Command
 - ✅ Auto-shutdown enabled
+
+## Customizing for Your Environment
+
+This project is designed to be a reusable starting point. To adapt it for your own needs:
+
+1. **Rename resources** — edit `baseName` in `main.bicepparam` to change the naming prefix for all resources.
+2. **Change region** — edit `location` in `main.bicepparam`.
+3. **Adjust VM sizes** — edit `vmSize` in `modules/windows-vm.bicep` and `modules/linux-vm.bicep`.
+4. **Add modules** — drop new `.bicep` files in `modules/` and reference them from `main.bicep`.
+5. **Data Collection Rules** — the `dcr-windows.json` and `dcr-linux.json` files are reference templates for Azure Monitor. Replace the `<SUBSCRIPTION_ID>`, `<RESOURCE_GROUP>`, and `<WORKSPACE_NAME>` placeholders before applying them via the Azure CLI.
+6. **CI/CD** — the `.github/workflows/validate.yml` workflow automatically lints and builds Bicep templates on every push and PR.
+7. **Bicep linting** — rules are configured in `bicepconfig.json`; add or adjust rules to match your team's standards.
+
+## Project Structure
+
+```text
+├── .gitignore            # Git ignore rules
+├── main.bicep            # Orchestration template (subscription scope)
+├── main.bicepparam       # Default parameter values
+├── bicepconfig.json      # Bicep linter configuration
+├── dcr-windows.json      # Data Collection Rule reference — Windows
+├── dcr-linux.json        # Data Collection Rule reference — Linux
+├── modules/
+│   ├── vnet.bicep        # VNet + NSG (blocks all inbound)
+│   ├── log-analytics.bicep  # Log Analytics workspace
+│   ├── windows-vm.bicep  # Windows Server 2022 + Sysmon
+│   └── linux-vm.bicep    # Ubuntu 22.04 + Auditd
+├── scripts/
+│   └── test-run-command.ps1  # Test script to trigger Sigma rules
+└── .github/
+    └── workflows/
+        └── validate.yml  # CI — Bicep lint & build
+```

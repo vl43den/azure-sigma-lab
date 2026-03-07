@@ -1,0 +1,23 @@
+# Azure / Bicep build artifacts
+*.json.bak
+*.log
+
+# Compiled ARM templates from Bicep
+*.generated.json
+
+# Local parameter overrides
+*.local.bicepparam
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
