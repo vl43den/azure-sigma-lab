@@ -133,6 +133,7 @@ This project is designed to be a reusable starting point. To adapt it for your o
 ## Project Structure
 
 ```text
+├── .gitignore            # Git ignore rules
 ├── main.bicep            # Orchestration template (subscription scope)
 ├── main.bicepparam       # Default parameter values
 ├── bicepconfig.json      # Bicep linter configuration
